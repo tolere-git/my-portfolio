@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --color-bg: #f7faf7;
+  --color-bg: #f5f7f2;
   --color-surface: #ffffff;
   --color-ink: #0c1914;
   --color-muted: #52635b;
@@ -49,7 +49,7 @@ button:focus-visible {
   position: relative;
   z-index: 5;
   border-bottom: 1px solid var(--color-line);
-  background: rgba(247, 250, 247, 0.94);
+  background: rgba(245, 247, 242, 0.94);
 }
 
 .nav {
@@ -64,10 +64,6 @@ button:focus-visible {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.07em;
-}
-
-.wordmark span {
-  color: var(--color-green);
 }
 
 .nav-links {
@@ -95,8 +91,7 @@ button:focus-visible {
   transition: border-color 180ms ease, background 180ms ease;
 }
 
-.nav-github:hover,
-.button-light:hover {
+.nav-github:hover {
   border-color: #b6d8c6;
   background: #f0faf4;
 }
@@ -115,11 +110,13 @@ button:focus-visible {
 }
 
 .grid-backdrop {
-  background-color: var(--color-bg);
+  background-color: #0d3025;
   background-image:
-    linear-gradient(to right, rgba(210, 221, 214, 0.62) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(210, 221, 214, 0.62) 1px, transparent 1px);
-  background-size: 84px 84px;
+    radial-gradient(ellipse at 82% 18%, rgba(35, 155, 99, 0.32), transparent 36%),
+    radial-gradient(ellipse at 18% 100%, rgba(4, 105, 78, 0.34), transparent 43%),
+    linear-gradient(to right, rgba(210, 245, 224, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(210, 245, 224, 0.08) 1px, transparent 1px);
+  background-size: auto, auto, 84px 84px, 84px 84px;
   background-position: center center;
 }
 
@@ -137,7 +134,9 @@ button:focus-visible {
   margin: 0 0 32px;
   padding: 11px 18px;
   border-radius: 999px;
-  background: var(--color-mint);
+  border: 1px solid rgba(198, 246, 216, 0.18);
+  background: rgba(198, 246, 216, 0.12);
+  color: #e2f8e9;
   font-family: var(--font-mono);
   font-size: 14px;
 }
@@ -146,7 +145,8 @@ button:focus-visible {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--color-green);
+  background: #61dfa0;
+  box-shadow: 0 0 12px rgba(97, 223, 160, 0.65);
 }
 
 .hero h1 {
@@ -156,12 +156,13 @@ button:focus-visible {
   line-height: 0.98;
   letter-spacing: -0.075em;
   font-weight: 650;
+  color: #f4fff7;
 }
 
 .hero-copy {
   max-width: 680px;
   margin: 30px 0 0;
-  color: var(--color-muted);
+  color: rgba(232, 247, 237, 0.78);
   font-size: clamp(19px, 2.2vw, 27px);
   line-height: 1.65;
 }
@@ -191,17 +192,23 @@ button:focus-visible {
 }
 
 .button-dark {
-  background: var(--color-ink);
-  color: #fff;
+  background: #d9f6e8;
+  color: #0c1914;
 }
 
 .button-dark:hover {
-  background: #17352a;
+  background: #baf0d2;
 }
 
 .button-light {
-  border-color: var(--color-line);
-  background: var(--color-surface);
+  border-color: rgba(232, 247, 237, 0.34);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4fff7;
+}
+
+.button-light:hover {
+  border-color: rgba(232, 247, 237, 0.65);
+  background: rgba(255, 255, 255, 0.13);
 }
 
 .button svg,
@@ -221,7 +228,7 @@ button:focus-visible {
   align-items: center;
   gap: 11px;
   margin-top: 55px;
-  color: var(--color-muted);
+  color: rgba(232, 247, 237, 0.72);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -236,7 +243,7 @@ button:focus-visible {
   position: absolute;
   right: max(32px, calc((100% - var(--content-width)) / 2));
   bottom: 30px;
-  color: var(--color-muted);
+  color: rgba(232, 247, 237, 0.72);
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -292,13 +299,13 @@ button:focus-visible {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 17px;
   margin-top: 48px;
 }
 
 .skill-card {
-  min-height: 212px;
+  min-height: 225px;
   padding: 24px 22px;
   border: 1px solid var(--color-line);
   border-radius: 22px;
@@ -325,18 +332,24 @@ button:focus-visible {
   font-weight: 600;
 }
 
-.skill-card p {
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.9;
+  padding: 0;
+  list-style: none;
 }
 
-.skill-card i {
-  padding-inline: 3px;
-  color: var(--color-green);
-  font-style: normal;
+.skill-tags li {
+  padding: 7px 10px;
+  border: 1px solid #e1eee5;
+  border-radius: 999px;
+  background: #f4faf6;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.35;
 }
 
 .projects-section {
@@ -634,7 +647,7 @@ button:focus-visible {
   }
 
   .grid-backdrop {
-    background-size: 58px 58px;
+    background-size: auto, auto, 58px 58px, 58px 58px;
   }
 
   .hero-content {

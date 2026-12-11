@@ -1,4 +1,4 @@
-# Tolera Ashadu — Developer Portfolio
+# Tolera — Developer Portfolio
 
 A responsive personal portfolio built with vanilla HTML5, CSS3, and ES modules. It uses no framework, build step, or third-party runtime dependency.
 
